@@ -1,0 +1,61 @@
+# Robot cells (description, bringup with mock hardware, MoveIt config), tables, grippers and the
+# upstream robot descriptions they depend on.
+#   mkdir -p src
+#   vcs import src < dependencies.repos
+repositories:
+  # Full robot cells
+  # Universal Robots UR5e: Schunk EGU 50, 3 cameras
+  robots/simple_ur_cell:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/simple_ur_cell.git
+    version: ros2
+  # Two Franka FR3 arms with hands
+  robots/dual_fr3_cell:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/dual_fr3_cell.git
+    version: ros2
+  # Yaskawa Motoman GP50 (YRC1000)
+  robots/motoman_gp50_cell:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/motoman_gp50_cell.git
+    version: ros2
+  # AgileX Piper H with gripper (mock hardware only)
+  robots/agx_piper_h_cell:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/agx_piper_h_cell.git
+    version: ros2
+  # Cartesian robot of the URDF / Xacro tutorial (mock hardware only)
+  robots/cartesian_robot_tutorial_cell:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/cartesian_robot_tutorial_cell.git
+    version: ros2
+
+  # Tables and cells
+  robots/accessories/example_table_description:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/example_table_description.git
+    version: ros2
+  robots/accessories/rounded_table_description:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/rounded_table_description.git
+    version: ros2
+  robots/accessories/cell_01_description:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/cell_01_description.git
+    version: ros2
+
+  # Grippers
+  robots/accessories/schunk_gripper_description:
+    type: git
+    url: https://github.com/ROS-Industrial-Session-Robots/schunk_gripper_description.git
+    version: ros2
+
+  # Upstream robot descriptions (ur_description comes from apt through rosdep)
+  robots/franka_description:
+    type: git
+    url: https://github.com/frankarobotics/franka_description.git
+    version: 2.9.0
+  robots/agx_arm_urdf:
+    type: git
+    url: https://github.com/ipa-may/agx_arm_urdf.git
+    version: main
